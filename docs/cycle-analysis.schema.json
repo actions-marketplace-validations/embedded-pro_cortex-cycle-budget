@@ -42,6 +42,31 @@
             "items": {
                 "$ref": "#/definitions/stage"
             }
+        },
+        "loop_bounds": {
+            "type": "object",
+            "additionalProperties": {
+                "oneOf": [
+                    {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ]
+            }
+        },
+        "cold_calls": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
         }
     },
     "definitions": {
@@ -72,6 +97,12 @@
                         },
                         "required": {
                             "type": "boolean"
+                        },
+                        "combine": {
+                            "enum": [
+                                "sum",
+                                "max"
+                            ]
                         }
                     }
                 },
